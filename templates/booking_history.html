@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings | EventSync</title>
+    <style>
+        :root {
+            /* Deep Navy Foundation */
+            --bg:  #627897;;
+            /* The 'Lighter' Welcome/History Box */
+            --card-bg: #1e293b;
+            /* Branding Blue */
+            --accent: #2563eb;
+            /* Metallic Silver Accents */
+            --silver: #94a3b8;
+            --radius: 12px;
+            --text-main: #f8fafc;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        nav {
+            background: #0f172a;
+            /* Darkest Navy Nav */
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .history-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid #334155;
+            /* Muted Silver-Navy edge */
+            padding: 30px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 2px solid #334155;
+            color: var(--silver);
+            /* Silver headers */
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 20px 15px;
+            border-bottom: 1px solid #334155;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        /* Modern Dark-Mode Status Badges */
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* Pending (Amber/Gold Glow) */
+        .status-pending,
+        .pending-work,
+        .bg-ongoing {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        /* Success (Emerald Glow) */
+        .status-confirmed,
+        .status-completed,
+        .work-completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        /* Rejected (Crimson Glow) */
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <nav>
+        <div style="font-size: 1.4rem; font-weight: 800; color: var(--accent);">EventSync</div>
+        <div>
+            <a href="/client_dashboard" style="text-decoration: none; color: var(--primary); margin-right: 20px;">Browse
+                Photographers</a>
+            <a href="/logout" style="text-decoration: none; color: #ef4444;">Logout</a>
+        </div>
+    </nav>
+
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for message in messages %}
+        <div
+            style="background: #dcfce7; color: #166534; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #bbf7d0;">
+            <b>Confirmation:</b> {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+
+        <div class="history-card">
+            <h2 style="margin-top: 0;">Your Booking History</h2>
+            <p style="color: #64748b;">Track the status of your photography sessions.</p>
+
+
+            {% if not bookings %}
+            <div class="empty-state">
+                <p>You haven't made any bookings yet.</p>
+                <a href="/client_dashboard" style="color: var(--accent); font-weight: 600;">Find a photographer →</a>
+            </div>
+            {% else %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Photographer</th>
+                        <th>Event Type</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Work Progress</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in bookings %}
+                    <tr>
+                        <td><b>{{ b.p_name }}</b></td>
+                        <td>{{ b.event }}</td>
+                        <td>{{ b.date }}</td>
+
+
+                        <td>
+                            <span class="status-badge status-{{ b.status.lower() }}">
+                                {{ b.status }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if b.status == 'Project Delivered' or b.status == 'Completed' %}
+                            <span class="pending-badge work-completed">Completed</span>
+                            {% elif b.status == 'Confirmed' or b.status == 'Accepted' %}
+                            <span class="pending-badge bg-ongoing">Ongoing</span>
+                            {% else %}
+                            <span class="pending-badge pending-work">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+        </div>
+    </div>
+
+
+</body>
+
+
+</html>

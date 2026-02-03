@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Search Photographers | EventSync </title>
+    <style>
+        :root {
+            /* Deepest Navy for the page background */
+            --bg: #020617;
+            /* Dark Slate Navy for the cards */
+            --primary: #1e293b;
+            /* High-Visibility Blue for action buttons */
+            --accent: #2563eb;
+            /* Steel Silver for secondary text/borders */
+            --silver: #94a3b8;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            margin: 0;
+            color: #f8fafc;
+        }
+
+        nav {
+            background: #0f172a;
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #1e293b;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Elevated Card Style */
+        .card {
+            background: var(--primary);
+            border-radius: var(--radius);
+            border: 1px solid #334155;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--silver);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .p-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            /* Slight desaturation to fit the dark theme until hovered */
+            filter: grayscale(20%);
+            transition: 0.3s;
+        }
+
+        .card:hover .p-img {
+            filter: grayscale(0%);
+        }
+
+        .p-body {
+            padding: 20px;
+        }
+
+        /* Silver Tag Style */
+        .tag {
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--silver);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        /* Price Box: Inset look */
+        .price-box {
+            background: #94a3b8;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #cbd5e1;
+        }
+
+        .price-box span {
+            color: black;
+            font-size: 0.9rem;
+        }
+
+        .price-box strong {
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        /* Action Button */
+        .btn-book {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-book:hover {
+            background: #3b82f6;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Form Elements */
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            background: #94a3b8;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        /* Target all input types and select boxes within the booking form */
+        .booking-form input[type="text"],
+        .booking-form input[type="date"],
+        .booking-form select {
+            width: 100%;
+            height: 40px;
+            /* Forces a consistent height */
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            /* Crucial: includes padding in the width/height */
+            margin-bottom: 15px;
+            display: block;
+            color: black;
+        }
+
+        /* Optional: Fix for Webkit browsers (Chrome/Safari) extra date padding */
+        input[type="date"] {
+            appearance: none;
+            -webkit-appearance: none;
+            min-height: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <nav>
+        <div style="font-size: 1.4rem; font-weight: 800; color: var(--accent);">EventSync</div>
+        <div style="font-size: 0.9rem;">
+            <a href="/booking_history" style="margin-right:20px; text-decoration:none; color:#f5f8fd;">My
+                Bookings</a>
+            <a href="/logout" style="color:#ef4444; text-decoration:none;">Logout</a>
+        </div>
+    </nav>
+
+
+    <div class="container">
+        <h1 style="margin-bottom: 30px;">Available Photographers</h1>
+
+        <div class="grid">
+            {% for email, p in photographers.items() %}
+            <div class="card">
+                <img src="{{ p.portfolio[0] }}" class="p-img">
+                <div class="p-body">
+                    <span class="tag">{{ p.specialization }}</span>
+                    <h3 style="margin: 10px 0 5px 0;">{{ p.name }}</h3>
+                    <p style="color: #64748b; font-size: 0.85rem; margin: 0;">📍 {{ p.location }}</p>
+
+                    <div class="price-box">
+                        <span style="font-size: 0.8rem; color: black;">Starting at</span>
+                        <span style="font-size: 1.1rem; font-weight: 800; ">₹{{ p.pricing }}</span>
+                    </div>
+
+
+                    <form action="/book/{{ email }}" method="POST" class="booking-form">
+                        <input type="date" name="date" required>
+                        <select name="event">
+                            <option>Wedding</option>
+                            <option>Portrait</option>
+                            <option>Product Shoot</option>
+                        </select>
+                        <button type="submit" class="btn-book">Book Now</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+
+</body>
+
+</html>

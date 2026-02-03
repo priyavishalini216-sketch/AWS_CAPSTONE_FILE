@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login | EventSync</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #94a3b8;
+            --bg: #1e293b;
+            --radius: 12px;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+
+        .auth-card {
+            background: #55606e;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+            max-width: 400px;
+            border: 1px solidrgba(148, 163, 184, 0.1);
+        }
+
+
+        h2 {
+            color: #f8fafc;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+
+        p {
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+
+        input:focus {
+            outline: none;
+            border-color: #94a3b8;
+        }
+
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #94a3b8;
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+
+        .btn:hover {
+            background: #2a3952;
+        }
+
+
+        .footer-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+
+        .footer-link a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+
+        .flash {
+            color: #fb7185;
+            background: rgba(159, 18, 57, 0.2);
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="auth-card">
+        <h2>Welcome Back!</h2>
+        <p>Enter your credentials to access your account</p>
+
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for message in messages %}
+        <div class="flash">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="name@company.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn">Sign In</button>
+        </form>
+
+
+        <div class="footer-link">
+            Don't have an account? <a href="/signup"><U>Create account</U></a>
+        </div>
+    </div>
+
+
+</body>
+
+
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>EventSync | India's Premium Photography Marketplace</title>
+    <style>
+        :root {
+            --primary: #f8fafc;
+            --accent: #94a3b8;
+            --bg: #0f172a;
+            --radius: 12px;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+
+        /* Unified Navbar */
+        nav {
+            background: #0f172a;
+            ;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #f8fafc;
+            letter-spacing: -1px;
+        }
+
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-weight: 500;
+            margin-left: 25px;
+            font-size: 0.95rem;
+        }
+
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 8%;
+            text-align: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #f8fafc;
+        }
+
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+
+        .btn-main {
+            background: #f8fafc;
+            color: #0f172a;
+            padding: 16px 32px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+        }
+
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 80px 8%;
+        }
+
+
+        .f-card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            text-align: left;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <nav>
+        <div class="logo">EventSync </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="/login">User Login</a>
+            <a href="/admin/login" style="color: #94a3b8; font-size: 0.8rem;">Staff Portal</a>
+            <a href="/signup" class="btn-main" style="padding: 10px 20px; color: black;">Join Us</a>
+
+        </div>
+    </nav>
+
+
+    <div class="hero">
+        <h1>Hire the best <span style="color:var(--accent)">Photographers</span> <br>in India.</h1>
+        <p>From luxury weddings to commercial product shoots, find verified professionals who capture your vision
+            perfectly.</p>
+        <a href="/signup" class="btn-main">Get Started for Free</a>
+    </div>
+
+
+    <div class="features">
+        <div class="f-card">
+            <h3 style="color:var(--accent)">Verified Talent</h3>
+            <p style="color:#cbd5e1">Every photographer is vetted by our admin team to ensure quality.</p>
+        </div>
+        <div class="f-card">
+            <h3 style="color:var(--accent)">Secure Booking</h3>
+            <p style="color:#cbd5e1">Seamless scheduling and transparent pricing in INR.</p>
+        </div>
+        <div class="f-card">
+            <h3 style="color:var(--accent)">Instant Portfolio</h3>
+            <p style="color:#cbd5e1">Browse high-resolution work samples before you make a choice.</p>
+        </div>
+    </div>
+    <footer style="background: #020617; color: #94a3b8; padding: 40px 8%; margin-top: 80px; text-align: center;">
+        <div style="margin-bottom: 20px;">
+            <span style="color: white; font-weight: 800; font-size: 1.2rem;">LensLease</span>
+        </div>
+        <div style="font-size: 0.85rem;">
+            &copy; 2026 LensLease India. All rights reserved. |
+            <a href="/admin/login" style="color: #6366f1; text-decoration: none;">Administrator Login</a>
+        </div>
+    </footer>
+</body>
+
+
+</html>
